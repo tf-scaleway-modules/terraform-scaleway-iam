@@ -26,9 +26,7 @@ context: |
 
   Project: this module manages Scaleway IAM for one organization: applications
   (service accounts), API keys, groups and their memberships, policies with
-  rules, users (invitations) and SSH keys, each as a map input. It is published
-  at gitlab.com/leminnov/terraform/modules/scaleway-iam, consumers pin a git tag
-  (?ref=vX.Y.Z) and the license is Apache-2.0. OpenSpec was adopted after the
+  rules, users (invitations) and SSH keys, each as a map input. Published on GitHub (github.com/tf-scaleway-modules/terraform-scaleway-iam, GitLab is a read-only backup mirror); consumers use the Registry module tf-scaleway-modules/iam/scaleway (~> 4.0) and the license is Apache-2.0. OpenSpec was adopted after the
   module was released; openspec/specs/ describes the released behaviour.
 
   Stack: HCL only. required_version >= 1.11.0. Providers pinned with ~> in

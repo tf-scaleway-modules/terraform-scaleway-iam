@@ -42,7 +42,8 @@ This module provides comprehensive IAM management for Scaleway, enabling you to:
 
 ```hcl
 module "iam" {
-  source = "path/to/scaleway-iam"
+  source  = "tf-scaleway-modules/iam/scaleway"
+  version = "~> 4.0"
 
   organization_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
   project_id      = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
@@ -77,7 +78,8 @@ output "access_key" {
 
 ```hcl
 module "iam" {
-  source = "path/to/scaleway-iam"
+  source  = "tf-scaleway-modules/iam/scaleway"
+  version = "~> 4.0"
 
   organization_id = var.organization_id
   project_id      = var.project_id
@@ -92,7 +94,7 @@ module "iam" {
       tags        = ["automation"]
     }
     cicd = {
-      name        = "gitlab-ci"
+      name        = "github-actions"
       description = "CI/CD pipeline"
       tags        = ["ci-cd"]
     }
@@ -162,7 +164,8 @@ module "iam" {
 
 ```hcl
 module "iam" {
-  source = "path/to/scaleway-iam"
+  source  = "tf-scaleway-modules/iam/scaleway"
+  version = "~> 4.0"
 
   organization_id = var.organization_id
 
@@ -390,8 +393,8 @@ The Scaleway API does not support creating a key with `disabled = true`: apply o
 ```hcl
 ssh_keys = {
   ci_key = {
-    name       = "gitlab-ci"
-    public_key = file("~/.ssh/gitlab-ci.pub")
+    name       = "github-actions"
+    public_key = file("~/.ssh/github-actions.pub")
     disabled   = false
   }
 }
@@ -713,7 +716,7 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
    - `tofu fmt` - Format Terraform/OpenTofu files
    - `terraform-docs` - Update README.md documentation
    - `git-cliff` - Update CHANGELOG.md
-7. Submit a merge request
+7. Open a pull request against `main`; its title must follow Conventional Commits (it becomes the squash-merge commit message)
 
 ## License
 
