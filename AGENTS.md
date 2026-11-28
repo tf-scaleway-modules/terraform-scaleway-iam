@@ -2,9 +2,9 @@
 
 ## Project
 OpenTofu >= 1.11.0 / Terraform >= 1.11.0 module: manages Scaleway IAM (applications, API keys, groups and
-memberships, policies, users, SSH keys). Published on GitLab at
-`gitlab.com/leminnov/terraform/modules/scaleway-iam`;
-consumers pin a git tag. Planning uses OpenSpec (`openspec/`). Engineering
+memberships, policies, users, SSH keys). Published on GitHub at `github.com/tf-scaleway-modules/terraform-scaleway-iam`
+(GitLab is a read-only backup mirror); consumers use the Registry module
+`tf-scaleway-modules/iam/scaleway` (`~> 4.0`). Planning uses OpenSpec (`openspec/`). Engineering
 standards live in the `quality`, `repository` and `terraform` OpenSpec stores, the single
 source of truth; this file only routes to them.
 

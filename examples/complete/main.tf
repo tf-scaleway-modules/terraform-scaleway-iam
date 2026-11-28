@@ -86,10 +86,10 @@ module "iam" {
       tags        = ["automation", "infrastructure"]
     }
 
-    gitlab_ci = {
-      name        = "gitlab-ci-pipeline"
-      description = "GitLab CI/CD deployment pipeline"
-      tags        = ["cicd", "gitlab"]
+    github_actions = {
+      name        = "github-actions-pipeline"
+      description = "GitHub Actions deployment pipeline"
+      tags        = ["cicd", "github"]
     }
 
     monitoring = {
@@ -121,9 +121,9 @@ module "iam" {
 
     # The keys below set no default_project_id: it falls back to project_id,
     # and they have no secret_id (allowed by the opt-out above).
-    gitlab_ci_key = {
-      application_key = "gitlab_ci"
-      description     = "GitLab CI deployment key"
+    github_actions_key = {
+      application_key = "github_actions"
+      description     = "GitHub Actions deployment key"
       expires_at      = "2027-12-31T23:59:59Z"
     }
 
@@ -159,7 +159,7 @@ module "iam" {
       name             = "developers"
       description      = "Development team with project-level access"
       tags             = ["development"]
-      application_keys = ["gitlab_ci"]
+      application_keys = ["github_actions"]
     }
 
     readonly = {
@@ -288,8 +288,8 @@ module "iam" {
     }
 
     ci_deploy_key = {
-      name       = "gitlab-ci-deploy"
-      public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHUzjJHLXtGqIWPQGMvaRWYYWDMRVGNZLJzgNc4VO1Yf gitlab-ci@example.com"
+      name       = "github-actions-deploy"
+      public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHUzjJHLXtGqIWPQGMvaRWYYWDMRVGNZLJzgNc4VO1Yf github-actions@example.com"
       disabled   = false
     }
 
